@@ -37,3 +37,10 @@ In most cases data is assumed to be **i.i.d**: **independent** and **idetically 
 | Leaky ReLU | Linear slope $\alpha$ | Reduces dead units                    | Less sparse; choose $\alpha$                                              |
 | GELU       | Smoothly attenuated   | Smooth self-gating via a gaussian CDF | More computatiion and no exact sparsity; gains are architecture dependent |
 | SiLU       | Smoothly attenuated   | Smooth self-gating via a sigmoid      | More computation and no exact sparsity; gains are architecture-dependent  |
+
+# Autoencoder
+An autoencoder is a nerual network that is trained to attempt to copy its input to its output via a representation $h$ built by its hidden layer
+- Encoder: $h = f(x)$
+- Decoder: $r=g(h)$
+
+They are forced to prioritize which aspects of the input should be preserved

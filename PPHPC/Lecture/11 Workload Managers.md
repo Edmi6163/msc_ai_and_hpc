@@ -90,3 +90,12 @@ To tell slurm that should use MPI:
 - #todo 
 
 
+
+
+# How to compile and execute exercise in slurm
+
+1. get the file on the machine (example git clone Esercitazioni-PD)
+2. to compile: jump into a machine
+	1. `srun -p allnodes --pty bash`
+	2. make or compile command
+3. 

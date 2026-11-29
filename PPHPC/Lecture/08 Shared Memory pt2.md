@@ -105,4 +105,7 @@ Compiler flags in GCC:
 ### General guidelines for loop vectorization
 
 
+ 
+
+
 
