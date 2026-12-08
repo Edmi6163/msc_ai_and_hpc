@@ -9,7 +9,7 @@ A computer program is said to learn from experience $E$ with respect of tasks $T
 The process of using machine learning algorithms to build models from data is called **learnnig** or **training**. The data used in the training phase is called training data, in which each sample is a training example, and the set of all training examples is called a training set. 
 >The objective of machine learning is to find a hypothesis able to match or approximate ground-truth on unseen data 
 
-## Tasks
+## Tasks [[01 Intro]]
 Tasks can be: 
 - Predictive: 
 	- Classification -> binary or multiclass
@@ -44,3 +44,17 @@ An autoencoder is a nerual network that is trained to attempt to copy its input 
 - Decoder: $r=g(h)$
 
 They are forced to prioritize which aspects of the input should be preserved
+
+
+# Lipschitz
+A Lipschitz is a function whose rate of change is strictly limited so it cannot grow or oscillate infinitely fast anywhere in its domain. 
+
+# Foundation models
+Foundation models are large models that are trained on a wide range of tasks, and can be fine-tuned for specific tasks
+
+# Transformers
+## Attention:
+Is a mechanism that allows a model to focus on different parts of the input when making predictions.
+
+## Embedding
+An embedding is a vector representation of an item, such as a word or token, that encodes information useful to a model.
