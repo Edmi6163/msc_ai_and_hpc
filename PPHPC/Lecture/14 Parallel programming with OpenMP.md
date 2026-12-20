@@ -99,3 +99,75 @@ The sections directive enables specification of task parallelism
 
 
 # OpenMP tasks (from 3.0)
+Not all programs have easily parallelizable loops (even if loops are the main sources of parallelism) -> think about `while` loop. Like Divide and Conquer algorithm (quicksort,merge-sort algorithms) adn data streaming computations (producer-consumer pattern).
+- Creating tasks with the **task** directive is more flexible than **sections**
+
+>Sections are defined statically, while tasks can be dynamically created
+
+
+In OpenMP, a task is an independent unit of work created inside a parallel region that can run immediately or later, possibly by a different thread -> deferred tasks live in a task pool managed by the OpenMP runtime. Task scheduling happens at shceduling points, runtime scheduling decisions can be influenced by dependencies and priorities
+
+An OpenMP task is composed of: 
+- The code to execute 
+- its data environmnent, including shared and private variables 
+- Task related control information managed by runtime
+
+
+Task life-cycle: created -> running -> completed 
+					-> deferred   // Look slide for flow charts
+
+
+## Task scheduling points, overview 
+Task scheduling points are points in the program where the OpenMP runtime can schedule tasks for execution
+
+There are 2 types of task: 
+- Implicit: 
+	- Created automatically at the start of a parallel region, one per thread
+	- The initial task exists before any parallel region on the primary thread
+	- At barriers (explicit or implicit), each implicit task waits for its child tasks
+- Explicit
+	- Created explicitly by the `#pragma omp task` inside a running task. If many threads reach the code containing the directive, many tasks are created
+
+### OpenMP task directive
+`#pragma omp task [clause list]`
+
+## Example
+```c++
+```
+
+# Data scoping for tasks
+Data scoping for tasks is tricky if the scope is not exmplicitly specified.
+I no default clause is specified, then: 
+- static and global variables are shared
+- local variables are private
+- variables for orphaned tasks are `firstprivate`
+
+The threads **barrier** waits for all threads to arrive, and each thread also waits for the completion of its own child tasks. 
+
+## Final vs if clauses
+It is possible to control the generation of tasks. 
+
+The **final** and **if** clauses are similar but with different effects
+- **if(cond)**: if cond evaluate to false, the region is executed immediatly by the current thread -> no deferred task is created
+
+
+# Task generation
+The typical pattern for task generation is: 
+```c++
+#pragma omp parallel {
+	....
+	#pragma omp single 
+	{ 
+		for(int i =0;i<NTASKS;++i)
+			#pragma omp taks 
+			{
+				processTask(...);
+			}
+	}//single 
+}//parallel
+```
+
+#### Taskloop
+The **taskloop** construct is designed for parallelizing loops using tasks
+- Automatically generates tasks from loop iterations, enabling dynamic scheduling `#praggma omp taskloop [clause list]`
+Decompose a loop into chunks and create one task for each chunk.
