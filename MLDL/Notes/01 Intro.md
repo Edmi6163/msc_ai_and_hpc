@@ -134,3 +134,18 @@ In the *holdout* method, the original data with labeled examples is partitioned 
 - Test set
 A classification model is then trained using the training set and its performance is evaluated on the test set.
 Usually the test set is around 10% to 20% of the dataset
+
+When splitting the dataset into training and test sets, it is important to ensure that both sets are representative of the overall dataset. 
+> Stratified sampling ensures that the class proportions in both sets are similar to those in the original dataset which can lead to more reliable estimates of model performance
+
+There are a few ways to split the dataset: Random Split without shuffle, Random split with shuffle and stratified split. 
+Repeating the hold-out multiple times will produce different results, as the split is random, but NOTE that each split requires a new training of the model. We can repeat the hold-out validation multiple times and average the results. The average of $n$ independent repeatev validation each having mean $\mu$ and variance $\sigma^2$ is a new random validation having mean and variance: 
+$$\frac{1}{n}=\sum_{i=1}^{n}E_{i}=\frac{1}{n}\sum_{i=1}^{n}\mu=\mu$$
+$$\frac{1}{n^2}\sum_{i=1}^{n}\sigma^2=\frac{\sigma^2}{n}$$
+
+# Cross Validation
+If the dataset is large enough, the hold-out valiadation is a simple and effective method to estimate the error. However, if the dataset is small, to keep aside the substancial amount of data for testing may lead to a poor estimante of the generalization error. In this case we can use cross-validation.
+In cross-validation, each sample is used for testing exactly once, while in repeated hold-out samples some samples may be used multiple tiems for testing and some may never be used for testing. 
+
+# Leave-One-Out
+Each sample is used for testing exactly once and all other samples are used for training. As a consequence, the generalization error is estimated with a very low bias but high variance. However, the computational const is very high, as we need to train the model $m$ times, where $m$ is the number of samples in the dataset. 
